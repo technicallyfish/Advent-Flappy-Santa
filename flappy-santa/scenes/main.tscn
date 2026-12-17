@@ -48,6 +48,20 @@ grow_horizontal = 2
 theme_override_font_sizes/font_size = 40
 text = "SCORE: 0"
 
+[node name="score_label2" type="Label" parent="." unique_id=374441890]
+z_index = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -694.0
+offset_top = 674.0
+offset_right = -279.0
+offset_bottom = 787.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 40
+text = "LEFT CLICK = flap
+SPACE = drop present"
+
 [node name="game_over" parent="." unique_id=1364958678 instance=ExtResource("6_tefeu")]
 
 [connection signal="hit" from="ground" to="." method="_on_ground_hit"]

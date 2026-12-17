@@ -37,11 +37,21 @@ shape = SubResource("RectangleShape2D_cv35c")
 position = Vector2(2, 390.5)
 shape = SubResource("RectangleShape2D_8p0di")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=539319418]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=2075472726]
+position = Vector2(2, -132)
+shape = SubResource("RectangleShape2D_arpqm")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=1932883663]
+position = Vector2(5.5, -210)
+shape = SubResource("RectangleShape2D_trbnq")
+
+[node name="roof" type="Area2D" parent="." unique_id=1125434408 groups=["roof"]]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="roof" unique_id=539319418]
 position = Vector2(1, -133)
 shape = SubResource("RectangleShape2D_arpqm")
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=2050131397]
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="roof" unique_id=2050131397]
 position = Vector2(4.5, -211)
 shape = SubResource("RectangleShape2D_trbnq")
 

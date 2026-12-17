@@ -1,16 +1,6 @@
 [gd_scene format=3 uid="uid://8s42gtneqlsu"]
 
 [ext_resource type="Script" uid="uid://3vogxinjcq4t" path="res://scenes/game_over.gd" id="1_wqhvx"]
-[ext_resource type="Texture2D" uid="uid://dtrovsprnyjf5" path="res://flappy_bird_assets/restart.png" id="1_xeevv"]
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_arpqm"]
-texture = ExtResource("1_xeevv")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8p0di"]
-texture = ExtResource("1_xeevv")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ejsh2"]
-texture = ExtResource("1_xeevv")
 
 [node name="game_over" type="CanvasLayer" unique_id=1364958678]
 script = ExtResource("1_wqhvx")
@@ -27,8 +17,7 @@ offset_right = 80.0
 offset_bottom = 31.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/normal = SubResource("StyleBoxTexture_arpqm")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_8p0di")
-theme_override_styles/hover = SubResource("StyleBoxTexture_ejsh2")
+theme_override_font_sizes/font_size = 25
+text = "TRY AGAIN"
 
 [connection signal="pressed" from="restart_button" to="." method="_on_restart_button_pressed"]
