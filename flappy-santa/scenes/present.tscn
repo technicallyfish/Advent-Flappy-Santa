@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cub7x0raojt2m"]
+
+[ext_resource type="Script" uid="uid://8w6fiuoic6hm" path="res://scenes/present.gd" id="1_n7t4p"]
+[ext_resource type="Texture2D" uid="uid://cb0bukkbr3xbl" path="res://flappy_bird_assets/icon.svg" id="2_v2viy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v2viy"]
+size = Vector2(32, 32)
+
+[node name="present" type="Area2D" unique_id=1475264686 groups=["presents"]]
+z_index = 10
+script = ExtResource("1_n7t4p")
+
+[node name="present_texture" type="Sprite2D" parent="." unique_id=1718419120]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_v2viy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=420856901]
+shape = SubResource("RectangleShape2D_v2viy")

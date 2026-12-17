@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 const GRAVITY : int = 1000 # fall speed
 const MAX_VEL = 600 # max speed
-const FLAP_SPEED : int = -500 # jump amount
+const FLAP_SPEED : int = -400 # jump amount
 var flying : bool = false
 var falling : bool = false
 const START_POS = Vector2(100, 400)

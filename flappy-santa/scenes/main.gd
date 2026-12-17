@@ -1,6 +1,7 @@
 extends Node
 
 @export var pipe_scene : PackedScene
+@export var present_scene : PackedScene
 
 var game_running : bool
 var game_over : bool
@@ -25,9 +26,10 @@ func new_game():
 	game_over = false
 	score = 0
 	scroll = 0
-	$score_label.text = "SCORE: " + str(score)
+	$score_label.text = "HAPPY CHILDREN: " + str(score)
 	$game_over.hide()
 	get_tree().call_group("pipes", "queue_free")
+	get_tree().call_group("presents", "queue_free")
 	pipes.clear()
 	#gen pipes
 	generate_pipes()
@@ -35,14 +37,21 @@ func new_game():
 
 func _input(event) -> void:
 	if game_over == false:
-		if event is InputEventMouseButton:
-			if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-				if game_running == false:
-					start_game()
-				else:
-					if $bird.flying:
-						$bird.flap()
-						check_top()
+		if event.is_action_pressed("flap"):
+			if game_running == false:
+				start_game()
+			else:
+				if $bird.flying:
+					$bird.flap()
+					check_top()
+		if event.is_action_pressed("deliver") and game_running:
+			deliver_present()
+
+func deliver_present():
+	var present = present_scene.instantiate()
+	present.position = $bird.position
+	add_child(present)
+
 func start_game():
 	game_running = true
 	$bird.flying = true
@@ -71,7 +80,8 @@ func _on_pipe_timer_timeout() -> void:
 func generate_pipes():
 	var pipe = pipe_scene.instantiate()
 	pipe.position.x = screen_size.x + PIPE_DELAY
-	pipe.position.y = (screen_size.y - ground_height) / 2 + randi_range(-PIPE_RANGE, PIPE_RANGE)
+	#pipe.position.y = (screen_size.y - ground_height) / 2 + randi_range(-PIPE_RANGE, PIPE_RANGE)
+	pipe.position.y = (screen_size.y) / 2 + randi_range(-PIPE_RANGE, PIPE_RANGE)
 	pipe.hit.connect(bird_hit)
 	pipe.scored.connect(scored)
 	add_child(pipe)
@@ -79,7 +89,7 @@ func generate_pipes():
 
 func scored():
 	score += 1
-	$score_label.text = "SCORE: " + str(score)
+	$score_label.text = "HAPPY CHILDREN: " + str(score)
 
 func check_top():
 	if $bird.position.y < 0:

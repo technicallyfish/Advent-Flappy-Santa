@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://nadggxdagwc2" path="res://flappy_bird_assets/ground.png" id="2_lmksl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yh8r4"]
-size = Vector2(1728, 168)
+size = Vector2(1728, 123)
 
 [node name="ground" type="Area2D" unique_id=1646907727]
 script = ExtResource("1_mi8v4")
@@ -15,7 +15,7 @@ texture = ExtResource("2_lmksl")
 offset = Vector2(864, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=209392562]
-position = Vector2(864, 852)
+position = Vector2(864, 874.5)
 shape = SubResource("RectangleShape2D_yh8r4")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
